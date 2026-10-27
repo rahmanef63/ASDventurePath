@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/sheet";
 
 const links = [
-  { href: "/", label: "Dashboard" },
+  { href: "/", label: "Home" },
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/progress", label: "Progress" },
   { href: "/reports", label: "Reports" },
   { href: "/community", label: "Community" },
