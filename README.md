@@ -12,35 +12,35 @@ Read from `package.json`. Anything not listed here is not installed.
 - TypeScript 5 (`strict`), Tailwind CSS 3.4, shadcn/ui on Radix primitives
 - Sanity 3.64 + `next-sanity` for the `/studio` route. `sanity/schemaTypes/index.ts` registers zero document types, so the studio opens with no content model.
 - next-themes for the light/dark toggle
-- npm, with `package-lock.json` as the only lockfile
+- bun, with `bun.lock` as the only lockfile
 
 There is no Redux, no React Query, no next-i18next, no Express server, no database, no Prisma, no Socket.io and no AI service. `next-auth` is in `dependencies` but no file imports it.
 
 ## Run locally
 
 ```sh
-npm ci
+bun install
 cp .env.example .env.local   # fill in the Sanity project id and dataset for /studio
-npm run dev
+bun run dev
 ```
 
 Open the URL Next.js prints. Production:
 
 ```sh
-npm run build
-npm start
+bun run build
+bun run start
 ```
 
 ## Scripts
 
 | what | command |
 |---|---|
-| dev | `npm run dev` |
-| build | `npm run build` |
-| start | `npm start` |
-| lint | `npm run lint` (`next lint`) |
-| typecheck | `npm run typecheck` (`tsc --noEmit`) |
-| env check | `npm run env:check` |
+| dev | `bun run dev` |
+| build | `bun run build` |
+| start | `bun run start` |
+| lint | `bun run lint` (`next lint`) |
+| typecheck | `bun run typecheck` (`tsc --noEmit`) |
+| env check | `bun run env:check` |
 
 There is no test script.
 
@@ -80,7 +80,7 @@ public/logo/             light and dark logo marks
 - `NEXT_PUBLIC_SANITY_DATASET`: required by `sanity/env.ts`, throws if unset
 - `NEXT_PUBLIC_SANITY_API_VERSION`: optional, defaults to `2024-11-17`
 
-`npm run env:check` fails if the code reads a name `.env.example` does not declare.
+`bun run env:check` fails if the code reads a name `.env.example` does not declare.
 
 ## Design direction
 
