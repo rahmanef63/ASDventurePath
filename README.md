@@ -76,9 +76,9 @@ public/logo/             light and dark logo marks
 
 `.env.example` declares the three names the code reads:
 
-- `NEXT_PUBLIC_SANITY_PROJECT_ID` — required by `sanity/env.ts`, throws if unset
-- `NEXT_PUBLIC_SANITY_DATASET` — required by `sanity/env.ts`, throws if unset
-- `NEXT_PUBLIC_SANITY_API_VERSION` — optional, defaults to `2024-11-17`
+- `NEXT_PUBLIC_SANITY_PROJECT_ID`, required by `sanity/env.ts`, throws if unset
+- `NEXT_PUBLIC_SANITY_DATASET`, required by `sanity/env.ts`, throws if unset
+- `NEXT_PUBLIC_SANITY_API_VERSION`, optional, defaults to `2024-11-17`
 
 `npm run env:check` fails if the code reads a name `.env.example` does not declare.
 

@@ -1,4 +1,4 @@
-# ASDventurePath — design direction
+# ASDventurePath, design direction
 
 ## What this is
 
