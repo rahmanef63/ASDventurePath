@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "env:check": "node scripts/env-check.mjs"
   },
@@ -51,13 +51,13 @@
     "gsap": "^3.12.5",
     "input-otp": "^1.4.1",
     "lucide-react": "^0.460.0",
-    "next": "15.0.3",
+    "next": "16.4.3",
     "next-auth": "^4.24.10",
     "next-sanity": "^9.8.3-canary.1",
     "next-themes": "^0.4.3",
-    "react": "^18.2.0",
+    "react": "19.3.1",
     "react-day-picker": "^8.10.1",
-    "react-dom": "^18.2.0",
+    "react-dom": "19.3.1",
     "react-hook-form": "^7.53.2",
     "react-resizable-panels": "^2.1.6",
     "recharts": "^2.13.3",
@@ -67,18 +67,19 @@
     "tailwind-merge": "^2.5.4",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.1",
-    "zod": "^3.23.8"
+    "zod": "4"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/gsap": "^1.20.2",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "autoprefixer": "^10.4.20",
-    "eslint": "^8",
-    "eslint-config-next": "15.0.3",
+    "eslint": "10.13.0",
+    "eslint-config-next": "16.4.3",
     "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.15",
-    "typescript": "7.0.2"
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3"
   }
 }

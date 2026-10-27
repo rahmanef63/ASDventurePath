@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "next-themes";
@@ -26,12 +26,14 @@ const links = [
 
 export function Navigation() {
   const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  // useSyncExternalStore reports false during SSR and true after hydration,
+  // which is the mount signal without a setState-in-effect cascading render.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Theme is unknown until mount, so the light mark renders during hydration.
   const logoSrc =
