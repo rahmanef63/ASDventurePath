@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local MSO integration/credential context (never commit)
+mso.md
+.mso/mso.md
