@@ -103,6 +103,10 @@ const Carousel = React.forwardRef<
         return
       }
 
+      // setApi is a caller-supplied callback, not internal state: this hands the
+      // embla instance up so the consumer can drive prev/next. That is external
+      // synchronisation, which is exactly what an effect is for.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setApi(api)
     }, [api, setApi])
 
@@ -111,6 +115,9 @@ const Carousel = React.forwardRef<
         return
       }
 
+      // onSelect is the consumer's callback; calling it here mirrors the api's
+      // current selection into the caller's state. External sync, not local state.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)

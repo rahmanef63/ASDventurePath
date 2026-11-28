@@ -1,182 +1,99 @@
-# Autism Care - Monitoring Platform for Children with Autism Development
+# ASDventurePath
 
-## 📋 Project Status
-![Status](https://img.shields.io/badge/Status-Development-yellow)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+An interface for parents tracking a child's development after an autism diagnosis. Five screens: dashboard, progress, reports, community, resources. A Sanity Studio is mounted at `/studio`.
 
-## 🎯 Project Goals
-AI-powered web platform to assist parents in tracking and improving the development of children with autism.
+The screens exist. The data behind them does not. Every data view renders an empty state that names what will fill it, rather than a sample that looks real.
 
-## 👥 Target Users
-- **Primary:** Parents/guardians of children with autism
-- **Secondary:** Therapists, caregivers, educators, medical professionals
+## Stack
 
-## ⭐ Key Features
-### 1. Personal Dashboard [`STATUS: PLANNED`]
-- [ ] Interactive progress charts
-- [ ] Progress data visualization
-- [ ] Developmental milestone tracking
+Read from `package.json`. Anything not listed here is not installed.
 
-### 2. Behavior Tracker [`STATUS: IN PROGRESS`]
-- [ ] Real-time behavior logging
-- [ ] AI-based pattern analysis
-- [ ] Automated alert system
+- Next.js 15.0.3 (App Router), React 18.2
+- TypeScript 5 (`strict`), Tailwind CSS 3.4, shadcn/ui on Radix primitives
+- Sanity 3.64 + `next-sanity` for the `/studio` route. `sanity/schemaTypes/index.ts` registers zero document types, so the studio opens with no content model.
+- next-themes for the light/dark toggle
+- bun, with `bun.lock` as the only lockfile
 
-### 3. AI Recommendations [`STATUS: PLANNED`]
-- [ ] Personalized activity suggestions
-- [ ] Transparent machine learning models
-- [ ] Explainable AI system
+There is no Redux, no React Query, no next-i18next, no Express server, no database, no Prisma, no Socket.io and no AI service. `next-auth` is in `dependencies` but no file imports it.
 
-### 4. Community Forum [`STATUS: PLANNED`]
-- [ ] Moderated discussion space
-- [ ] Private messaging system
-- [ ] Thematic discussion groups
+## Run locally
 
-### 5. Supporting Features [`STATUS: PLANNED`]
-- [ ] Learning library
-- [ ] Notification system
-- [ ] Multi-language support
-- [ ] WCAG accessibility features
-
-## 🛠 Tech Stack
-### Frontend
-- Next.js (Latest Stable)
-- Tailwind CSS
-- Redux Toolkit
-- React Query
-- ShadCN/UI & Radix UI
-- next-i18next
-
-### Backend
-- Node.js + Express.js
-- PostgreSQL + Prisma
-- NextAuth.js
-- Socket.io
-
-### AI Integration
-- PyTorch
-- OpenAI API
-
-### DevOps
-- GitHub Actions
-- Docker + Kubernetes
-- Terraform
-
-## 📁 Project Structure
-```
-./
-|-- app/
-|   |-- (routes)/
-|       |-- dashboard/
-|           |-- page.tsx
-|           |-- components/
-|               |-- ProgressChart.tsx
-|               |-- BehaviorTable.tsx
-|       |-- login/
-|           |-- page.tsx
-|       |-- community/
-|           |-- page.tsx
-|           |-- components/
-|               |-- PostList.tsx
-|               |-- PostForm.tsx
-|-- components/
-|   |-- UI/
-|       |-- Button.tsx
-|       |-- Card.tsx
-|   |-- Layout/
-|       |-- Header.tsx
-|       |-- Footer.tsx
-|   |-- Forms/
-|       |-- LoginForm.tsx
-|       |-- BehaviorLogForm.tsx
-|-- hooks/
-|   |-- useAuth.ts
-|   |-- useFetch.ts
-|-- context/
-|   |-- AuthContext.tsx
-|   |-- ThemeContext.tsx
-|-- lib/
-|   |-- api/
-|       |-- auth.ts
-|       |-- user.ts
-|       |-- behavior.ts
-|   |-- utils/
-|       |-- helpers.ts
-|       |-- validators.ts
-|-- constants/
-|   |-- routes.ts
-|   |-- apiEndpoints.ts
-|-- types/
-|   |-- user.d.ts
-|   |-- behavior.d.ts
-|-- tests/
-|   |-- components/
-|   |-- pages/
-|-- public/
-|   |-- images/
-|   |-- icons/
-|   |-- locales/
-|-- styles/
-|   |-- globals.css
-|   |-- tailwind.css
-|-- middleware/
-|   |-- authMiddleware.ts
-|-- i18n/
-|   |-- en/
-|   |-- es/
-|   |-- fr/
-
+```sh
+bun install
+cp .env.example .env.local   # fill in the Sanity project id and dataset for /studio
+bun run dev
 ```
 
+Open the URL Next.js prints. Production:
 
-## 🎯 Milestones & Progress
+```sh
+bun run build
+bun run start
+```
 
-### Phase 1: Research & Planning (3 weeks)
-- [x] Needs analysis
-- [ ] Data privacy framework
-- [ ] Detailed roadmap
+## Scripts
 
-### Phase 2: Prototype (4 weeks)
-- [ ] Interactive prototype
-- [ ] Development setup
-- [ ] Stakeholder validation
+| what | command |
+|---|---|
+| dev | `bun run dev` |
+| build | `bun run build` |
+| start | `bun run start` |
+| lint | `bun run lint` (`next lint`) |
+| typecheck | `bun run typecheck` (`tsc --noEmit`) |
+| env check | `bun run env:check` |
 
-### Phase 3: MVP (8 weeks)
-- [ ] Core features
-- [ ] Backend API
-- [ ] Basic AI integration
+There is no test script.
 
-### Phase 4-6: Advanced Development (10+ weeks)
-- [ ] AI enhancement
-- [ ] Testing
-- [ ] Deployment
-- [ ] Maintenance
+## Routes
 
-## 📊 Success Metrics
-| Metric              | Target            | Status       |
-|---------------------|-------------------|--------------|
-| User Retention      | 60% (6 months)   | 🟡 Pending   |
-| AI Feedback         | 85% positive     | 🟡 Pending   |
-| Manual Reduction    | 50%              | 🟡 Pending   |
-| Uptime              | 99.9%            | 🟡 Pending   |
+| route | file | state |
+|---|---|---|
+| `/` | `app/page.tsx` | Landing card describing the app and linking to the dashboard |
+| `/dashboard` | `app/dashboard/page.tsx` | Tabs over empty states: no goals, behaviour or assessment data |
+| `/progress` | `app/progress/page.tsx` | Milestones, skills, therapy: empty states |
+| `/reports` | `app/reports/page.tsx` | Summary, behaviour, progress: empty states |
+| `/community` | `app/community/page.tsx` | Empty state; no store, so no composer and no feed |
+| `/resources` | `app/resources/page.tsx` | Empty state; there is no content collection |
+| `/studio` | `app/studio/[[...tool]]/page.tsx` | Sanity Studio, mounted, no schemas |
 
-## 🔒 Security & Compliance
-- [ ] GDPR Compliance
-- [ ] HIPAA Compliance
-- [ ] End-to-end encryption
-- [ ] MFA Implementation
+`app/error.tsx`, `app/not-found.tsx` and `app/loading.tsx` cover the error, 404 and loading boundaries.
 
-## 📝 Documentation
-- [Local Setup](docs/setup.md)
-- [Contribution Guide](docs/contributing.md)
-- [API Docs](docs/api.md)
+## Code map
 
-## 🤝 Team & Contribution
-- UI/UX Team: Progress [===>     ] 30%
-- Backend Team: Progress [===>     ] 30%
-- AI/ML Team: Progress [=>        ] 10%
-- DevOps Team: Progress [==>      ] 20%
+```
+app/                     routes, layout, error/not-found/loading boundaries
+components/pages/        one folder per route; each page's sections live beside it
+components/layout/       Navigation (responsive header), LogoLoader (Suspense fallback)
+components/ui/           shadcn/ui output, generated
+components/empty-state.tsx
+lib/utils.ts             cn() class merge helper
+sanity/                  client, image, live, schemaTypes, structure
+scripts/env-check.mjs    env name diff
+public/logo/             light and dark logo marks
+```
 
-## 📫 Contact
-- Project Manager: [rahmanef63@gmail.com]
-- Technical Lead: [rahmanef63@gmail.com]
+## Env
+
+`.env.example` declares the three names the code reads:
+
+- `NEXT_PUBLIC_SANITY_PROJECT_ID`: required by `sanity/env.ts`, throws if unset
+- `NEXT_PUBLIC_SANITY_DATASET`: required by `sanity/env.ts`, throws if unset
+- `NEXT_PUBLIC_SANITY_API_VERSION`: optional, defaults to `2024-11-17`
+
+`bun run env:check` fails if the code reads a name `.env.example` does not declare.
+
+## Design direction
+
+`DESIGN.md` holds the palette with computed contrast ratios, the type scale and the ENERGY/RHYTHM/MOTION dials. Read it before any visual change.
+
+## What is not implemented
+
+- Any persistence. Nothing is stored between requests.
+- Any authentication. There is no provider, no session, no user model in code.
+- Any content in Sanity. The schema list is empty.
+- Any test. The repo ships no test command.
+- The AI, compliance and deployment plans the earlier version of this README described.
+
+## Provenance
+
+This repository is a fork of [rahmanef63/ASDventurePath](https://github.com/rahmanef63/ASDventurePath). Preserve applicable upstream license terms and notices when changing or redistributing the project.
